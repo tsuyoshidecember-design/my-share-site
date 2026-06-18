@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LINE共有サイト</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+        /* LINE公式の緑色に合わせたボタンのデザイン */
+        .line-button {
+            padding: 20px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            background-color: #06C755; /* LINEのブランドカラー */
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-decoration: none; /* リンクの下線を消す */
+            display: inline-block;
+        }
+        .line-button:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <a href="" class="line-button" id="lineShareButton">LINEで相手に送る</a>
+
+    <script>
+        // 相手に送りたいメッセージとURLをここに書く
+        const message = "このサイト、すごく便利だから見てみて！";
+        const shareUrl = "https://example.com"; // ←ここに送りたいURLを書く
+
+        // LINE連携用の特別なURLを作成する
+        // 形式： https://social-plugins.line.me/lineit/share?url=【エンコードしたURL】&text=【エンコードした文字】
+        const lineText = encodeURIComponent(message);
+        const lineUrl = encodeURIComponent(shareUrl);
+        
+        // ボタンの飛び先をLINEの画面に設定する
+        const lineLink = `https://social-plugins.line.me/lineit/share?url=${lineUrl}&text=${lineText}`;
+        
+        // 画面のボタンにこのリンクを合体させる
+        document.getElementById('lineShareButton').href = lineLink;
+    </script>
+
+</body>
+</html>
